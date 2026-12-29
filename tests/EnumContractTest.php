@@ -29,7 +29,7 @@ final class EnumContractTest extends TestCase
     {
         $actualCases = [];
 
-        foreach ((new ReflectionEnum($enum))->getCases() as $case) {
+        foreach (new ReflectionEnum($enum)->getCases() as $case) {
             $value = $case->getValue();
 
             if (!$value instanceof BackedEnum) {
@@ -54,7 +54,7 @@ final class EnumContractTest extends TestCase
     #[DataProviderExternal(EnumContractProvider::class, 'validValues')]
     public function testFromAndTryFromReturnTheExpectedCase(string $enum, string $name, string $value): void
     {
-        $expectedCase = (new ReflectionEnum($enum))->getCase($name)->getValue();
+        $expectedCase = new ReflectionEnum($enum)->getCase($name)->getValue();
 
         if (!$expectedCase instanceof BackedEnum) {
             self::fail(

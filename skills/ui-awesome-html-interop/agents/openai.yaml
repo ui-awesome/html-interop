@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Awesome HTML Interop"
+  short_description: "Choose and validate HTML tag-name enums"
+  default_prompt: "Use $ui-awesome-html-interop to choose the tag-name enum a consumer expects and validate external tag names."
